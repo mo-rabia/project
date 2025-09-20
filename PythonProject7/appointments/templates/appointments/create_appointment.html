@@ -1,0 +1,20 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<h2 class="text-center">Book an appointment with Dr {{ doctor.username }}</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label>Clinic name:</label>
+    <input type="text" name="clinic" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Date:</label>
+    <input type="date" name="date" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Time:</label>
+    <input type="time" name="time" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-success">Booking confirmation</button>
+</form>
+{% endblock %}
